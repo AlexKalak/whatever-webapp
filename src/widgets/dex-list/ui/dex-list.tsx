@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { dexQueries, getDexes } from "@/entities/dex";
 import { useDexPaginationStore } from "@/features/dex-pagination";
@@ -73,7 +74,14 @@ export function DexList() {
             ) : data?.items.length ? (
               data.items.map((dex) => (
                 <tr key={dex.id} className="border-b border-zinc-100 dark:border-zinc-900">
-                  <td className="py-4 pr-4 font-medium">{dex.dexType}</td>
+                  <td className="py-4 pr-4 font-medium">
+                    <Link
+                      className="text-blue-600 hover:underline dark:text-blue-400"
+                      href={`/dexes/${dex.chainId}/${encodeURIComponent(dex.address)}`}
+                    >
+                      {dex.dexType}
+                    </Link>
+                  </td>
                   <td className="py-4 pr-4">{dex.chainId}</td>
                   <td className="py-4 pr-4 font-mono text-xs">{dex.address}</td>
                   <td className="py-4 pr-4 text-zinc-500">{formatDate(dex.createdAt)}</td>
